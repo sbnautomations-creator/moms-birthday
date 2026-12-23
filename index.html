@@ -1,198 +1,117 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f8e9ed">
-<title>For Mom, With Love ♡</title>
+<title>आईसाठी, प्रेमाने ♡</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{--rose:#bd647b;--deep:#713e50;--ink:#4c3540;--paper:#fffaf8;--gold:#b88b58}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
-button{font:inherit}button:focus-visible{outline:3px solid var(--rose);outline-offset:5px}
-[hidden]{display:none!important}
-#envelopeScene{min-height:100svh;display:grid;place-items:center;position:relative;overflow:hidden;padding:28px 18px;background:radial-gradient(ellipse at 50% 42%,#fff 0,#f8e8ec 55%,#eacbd3 100%)}
-#envelopeScene:before,#envelopeScene:after{content:"";position:absolute;width:min(85vw,620px);aspect-ratio:1;border:1px solid #fff9;border-radius:50%;animation:halo 22s linear infinite;pointer-events:none}
-#envelopeScene:after{width:min(110vw,790px);animation-direction:reverse;opacity:.55}
-.envelope-intro{position:absolute;top:10%;left:0;width:100%;text-align:center;z-index:2;padding:0 15px;animation:fadeDown 1s both}
-.eyebrow{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--rose);font-weight:700}
-.envelope-intro h1{font:500 clamp(2rem,8vw,3.1rem)/1.12 'Playfair Display',serif;color:var(--deep);margin:12px 0 8px}
-.envelope-intro p{color:#8c6d78;font-size:.9rem;margin:0}
-.envelope-wrap{width:min(82vw,390px);height:255px;position:relative;z-index:3;margin-top:95px;perspective:1100px;cursor:pointer;filter:drop-shadow(0 22px 24px #79465725);animation:envelopeArrive 1.2s .15s both}
-.envelope-button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer}
-.envelope-back{position:absolute;inset:0;background:#d9a9b5;border-radius:9px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-.envelope-paper{position:absolute;left:9%;width:82%;height:88%;bottom:5%;background:#fffdf9;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--deep);box-shadow:0 3px 10px #693c4b18;z-index:2;transition:transform 1s cubic-bezier(.2,.75,.2,1);padding:15px}
-.envelope-paper span{font-size:2rem}.envelope-paper strong{font:500 1.45rem 'Playfair Display',serif;margin-top:7px}
-.envelope-front{position:absolute;inset:0;background:#e8bdc7;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:9px;z-index:4}
-.envelope-side{position:absolute;inset:0;background:#e2b3bf;clip-path:polygon(0 0,50% 58%,0 100%);z-index:3;border-radius:9px}
-.envelope-side.right{clip-path:polygon(100% 0,50% 58%,100% 100%);background:#d8a5b3}
-.envelope-flap{position:absolute;left:0;top:0;width:100%;height:60%;background:#f0cbd3;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;z-index:5;transition:transform .85s cubic-bezier(.2,.7,.2,1);backface-visibility:visible}
-.seal{position:absolute;z-index:6;left:50%;top:52%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#d98fa1,#a64f68);color:#fff8ed;font:1.65rem 'Playfair Display',serif;box-shadow:0 5px 12px #713e5040;transition:opacity .3s,transform .4s}
-.tap-label{position:absolute;top:calc(100% + 25px);width:100%;text-align:center;color:var(--deep);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;animation:tapPulse 2s infinite}
-.envelope-wrap.opening .envelope-flap{transform:rotateX(180deg);z-index:1}
-.envelope-wrap.opening .envelope-paper{transform:translateY(-145px) scale(1.04)}
-.envelope-wrap.opening .seal{opacity:0;transform:translate(-50%,-50%) scale(.2)}
-.envelope-wrap.opening{animation:envelopeLift 1.2s 1s forwards}
-#envelopeScene.leaving{animation:sceneOut .8s 1.25s forwards;pointer-events:none}
-#site{min-height:100svh;animation:siteReveal 1.2s both;background:radial-gradient(ellipse at 50% 0,#fff 0,#fffaf8 60%)}
-.site-hero{min-height:65svh;display:grid;place-items:center;text-align:center;padding:75px 22px 60px;position:relative;overflow:hidden;background:linear-gradient(150deg,#f9e9ec,#fffaf8 70%)}
-.site-hero:before{content:"";position:absolute;width:420px;height:420px;border:1px solid #e9cbd2;border-radius:50%;animation:slowSpin 35s linear infinite}
-.site-hero:after{content:"";position:absolute;width:310px;height:310px;border:1px dashed #dcb8c2;border-radius:50%;animation:slowSpin 25s linear infinite reverse}
-.hero-content{position:relative;z-index:1;max-width:680px;animation:heroBloom 1.3s .15s both}
-.hero-flower{font-size:clamp(4rem,17vw,7rem);display:block;animation:flowerSway 4.5s ease-in-out infinite;filter:drop-shadow(0 12px 15px #a75d6c20)}
-.site-hero h1{font:500 clamp(3.1rem,12vw,6.8rem)/.98 'Playfair Display',serif;color:var(--deep);margin:18px 0}
-.site-hero h1 em{color:var(--rose)}
-.site-hero p{max-width:440px;margin:0 auto;color:#80636e;line-height:1.8}
-main{max-width:980px;margin:auto;padding:70px 18px 85px}
-.intro{text-align:center;margin-bottom:34px}
-.intro h2{font:500 clamp(2.2rem,8vw,3.5rem) 'Playfair Display',serif;color:var(--deep);margin:12px 0}
-.intro p{color:#8a7079;line-height:1.7}
-.grid{display:grid;grid-template-columns:1fr;gap:17px}
-.card{--wash:#f7e5e8;position:relative;text-align:left;border:1px solid #eedde0;border-radius:25px;padding:25px 23px;background:#fff;box-shadow:0 12px 35px #7846530c;overflow:hidden;cursor:pointer;min-height:220px;transition:box-shadow .35s,border-color .35s}
-.card:before{content:"";position:absolute;width:175px;height:175px;border-radius:50%;right:-80px;top:-90px;background:var(--wash);opacity:.85;transition:transform .6s}
-.card:hover{box-shadow:0 18px 40px #78465318;border-color:#d9aeb8}
-.card:hover:before{transform:scale(1.35)}
-.card-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
-.card-icon{font-size:1.8rem}.card-num{font-size:.68rem;letter-spacing:.17em;color:#ad8790}
-.card h3{font:500 1.8rem 'Playfair Display',serif;color:var(--deep);margin:24px 0 8px;position:relative;z-index:1}
-.card p{color:#876f77;font-size:.88rem;line-height:1.65;margin:0;max-width:300px;position:relative;z-index:1}
-.open{display:inline-block;margin-top:19px;font-size:.73rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);font-weight:700;position:relative;z-index:1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Tiro Devanagari Marathi',serif;overflow-x:hidden}
+button{font:inherit}button:focus-visible{outline:3px solid var(--rose);outline-offset:5px}[hidden]{display:none!important}
+#opening{min-height:100svh;display:grid;place-items:center;position:relative;overflow:hidden;padding:24px 18px;background:radial-gradient(ellipse at 50% 42%,#fff 0,#f8e8ec 55%,#eacbd3 100%)}
+#opening:before,#opening:after{content:"";position:absolute;width:min(88vw,650px);aspect-ratio:1;border:1px solid #fff9;border-radius:50%;animation:orbit 28s linear infinite;pointer-events:none}#opening:after{width:min(112vw,820px);animation-direction:reverse;opacity:.5}
+.intro{position:absolute;top:7%;text-align:center;z-index:2;padding:0 12px;animation:fadeDrop 1s both}.eyebrow{font:700 .68rem 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--rose)}
+.intro h1{font-size:clamp(1.9rem,7vw,2.8rem);line-height:1.35;color:var(--deep);font-weight:400;margin:12px 0 5px}.intro p{font-size:.95rem;color:#8c6d78;margin:0}
+.envelope-stage{width:min(84vw,420px);height:270px;position:relative;z-index:3;margin-top:120px;perspective:1200px;filter:drop-shadow(0 22px 24px #79465725);animation:arrive 1.2s .15s both}
+.envelope{position:absolute;inset:0;border:0;background:none;padding:0;cursor:pointer}
+.env-back{position:absolute;inset:0;background:#d5a0af;border-radius:10px}
+.env-letter{position:absolute;left:8%;width:84%;height:88%;bottom:5%;z-index:2;background:#fffdf9;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--deep);box-shadow:0 4px 12px #693c4b18;transition:transform 1s cubic-bezier(.2,.75,.2,1)}
+.env-letter .heart{font-size:2.5rem}.env-letter strong{font-size:1.55rem;font-weight:400;margin-top:8px}
+.env-front{position:absolute;inset:0;z-index:4;border-radius:10px;background:#e8bdc7;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.env-left,.env-right{position:absolute;inset:0;z-index:3;background:#e2b3bf;clip-path:polygon(0 0,50% 58%,0 100%);border-radius:10px}.env-right{background:#d8a5b3;clip-path:polygon(100% 0,50% 58%,100% 100%)}
+.env-flap{position:absolute;top:0;left:0;width:100%;height:61%;z-index:5;background:#f0cbd3;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.seal{position:absolute;z-index:6;left:50%;top:52%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#d98fa1,#a64f68);color:#fff8ed;font-size:1.8rem;box-shadow:0 5px 12px #713e5040;transition:.4s}
+.tap{position:absolute;top:calc(100% + 24px);width:100%;text-align:center;font-size:.8rem;color:var(--deep);animation:pulse 2s infinite}
+#opening.unfolding .env-flap{transform:rotateX(180deg);z-index:1}
+#opening.unfolding .env-letter{transform:translateY(-150px) scale(1.04)}
+#opening.unfolding .seal{opacity:0;transform:translate(-50%,-50%) scale(.1)}
+#opening.unfolding .envelope-stage{animation:expandPaper 1.3s 1s forwards}
+#opening.unfolding .intro,#opening.unfolding .tap{animation:fadeAway .5s .8s forwards}
+#opening.unfolding .env-front,#opening.unfolding .env-left,#opening.unfolding .env-right{animation:foldAway .7s 1.05s forwards}
+#opening.unfolding{animation:openingBackground 1.6s 1s forwards}
+#main{min-height:100svh;background:radial-gradient(ellipse at 50% 0,#fff,#fffaf8 65%);animation:mainReveal 1s both}
+.letter-hero{min-height:100svh;display:grid;place-items:center;padding:38px 18px;position:relative;overflow:hidden;background:linear-gradient(145deg,#f7e5e9,#fffaf8 72%)}
+.open-letter{position:relative;width:min(94vw,760px);min-height:min(78svh,650px);padding:clamp(35px,8vw,76px) clamp(24px,8vw,78px);text-align:center;background:repeating-linear-gradient(#fffdf9 0,#fffdf9 37px,#f3e5e6 38px);border:1px solid #ead7d9;box-shadow:0 24px 70px #78465320;transform:rotate(-1deg);animation:paperUnfold 1.3s .15s both}
+.open-letter:before{content:"";position:absolute;inset:12px;border:1px solid #ead2d7;pointer-events:none}.open-letter:after{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:#f2e8e7;opacity:.5}
+.letter-content{position:relative;z-index:1}.letter-flower{font-size:clamp(3rem,12vw,5rem);display:block;animation:flowerFloat 4s ease-in-out infinite}
+.open-letter h2{font-size:clamp(2.7rem,10vw,5.8rem);line-height:1.2;font-weight:400;color:var(--deep);margin:18px 0 8px}.open-letter h2 em{color:var(--rose);font-style:normal}
+.open-letter p{font-size:clamp(1rem,3vw,1.25rem);line-height:2;color:#80636e;max-width:560px;margin:12px auto}
+.letter-rule{width:90px;height:2px;margin:24px auto;background:linear-gradient(90deg,transparent,var(--rose),transparent)}
+.scroll-hint{display:inline-block;margin-top:22px;color:var(--rose);font:700 .7rem 'DM Sans',sans-serif;letter-spacing:.15em;text-transform:uppercase;animation:pulse 2s infinite}
+main{max-width:980px;margin:auto;padding:75px 18px 85px}.intro-wishes{text-align:center;margin-bottom:35px}.intro-wishes h2{font-size:clamp(2rem,8vw,3rem);font-weight:400;color:var(--deep);margin:10px 0}.intro-wishes p{color:#8a7079;line-height:1.8}
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+.card{--wash:#f7e5e8;position:relative;text-align:left;border:1px solid #eedde0;border-radius:24px;padding:25px 23px;background:#fff;box-shadow:0 12px 35px #7846530c;overflow:hidden;cursor:pointer;min-height:220px;transition:transform .35s,box-shadow .35s,border-color .35s}
+.card:before{content:"";position:absolute;width:175px;height:175px;border-radius:50%;right:-80px;top:-90px;background:var(--wash);opacity:.85;transition:transform .6s}.card:hover{box-shadow:0 18px 40px #78465318;border-color:#d9aeb8}.card:hover:before{transform:scale(1.35)}
+.card-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}.card-icon{font-size:1.8rem}.card-num{font:700 .65rem 'DM Sans',sans-serif;letter-spacing:.14em;color:#ad8790}
+.card h3{font-size:1.65rem;font-weight:400;color:var(--deep);margin:23px 0 8px;position:relative;z-index:1}.card p{color:#876f77;font-size:.92rem;line-height:1.75;margin:0;max-width:310px;position:relative;z-index:1}.open-label{display:inline-block;margin-top:18px;font:700 .7rem 'DM Sans',sans-serif;letter-spacing:.1em;color:var(--rose);position:relative;z-index:1}
 .card:nth-child(2){--wash:#f5e9d9}.card:nth-child(3){--wash:#e9e8f3}.card:nth-child(4){--wash:#e7efe8}
-.card.c1{animation:cardRise .8s .1s both}.card.c2{animation:cardSlide .8s .25s both}.card.c3{animation:cardTurn .9s .4s both}.card.c4{animation:cardPop .8s .55s both}
+.card.c1{animation:rise .8s .1s both}.card.c2{animation:slide .8s .25s both}.card.c3{animation:flipIn .9s .4s both}.card.c4{animation:popIn .8s .55s both}
 .card.c1:hover{transform:translateY(-7px) rotate(-1deg)}.card.c2:hover{transform:translateX(5px)}.card.c3:hover{transform:translateY(-7px) rotate(1deg)}.card.c4:hover{transform:scale(1.025)}
-.note{margin:55px auto 0;text-align:center;padding:35px 22px;border-radius:28px;background:linear-gradient(135deg,#f8e9eb,#fff8f5);border:1px solid #f0dfe2;animation:noteGlow 5s ease-in-out infinite}
-.note .little{font-size:2rem}.note h2{font:500 2.3rem 'Playfair Display',serif;color:var(--deep);margin:10px 0}.note p{max-width:560px;margin:auto;line-height:1.85;color:#806a72}
-footer{text-align:center;padding:25px 16px 45px;color:#a78b93;font-size:.75rem;letter-spacing:.08em}
-.modal{position:fixed;inset:0;background:#35242dcc;z-index:10;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(9px)}
-.modal.show{display:flex}
-.modal-box{width:min(100%,560px);max-height:88svh;overflow:auto;background:#fffaf8;border-radius:27px;padding:32px 25px 27px;position:relative;text-align:center;box-shadow:0 25px 90px #1f101a55}
-.close{position:absolute;right:15px;top:13px;border:0;background:#f3e5e7;color:var(--deep);width:38px;height:38px;border-radius:50%;font-size:1.2rem;cursor:pointer}
-.modal-symbol{font-size:2.8rem;margin:10px 0}.modal-box h2{font:500 clamp(2rem,8vw,3rem) 'Playfair Display',serif;color:var(--deep);margin:10px 0 15px}
-.modal-box p{font:1.03rem/1.9 'Playfair Display',serif;color:#765b66;white-space:pre-line}
-.signature{font-size:.83rem!important;font-family:'DM Sans',sans-serif!important;color:var(--rose)!important;margin-top:25px!important}
-.small-btn{border:0;border-radius:99px;background:var(--deep);color:white;padding:13px 22px;margin-top:15px;cursor:pointer}
-.modal[data-style="0"] .modal-box{animation:letterUnfold .8s cubic-bezier(.2,.8,.2,1) both}
-.modal[data-style="1"] .modal-box{animation:sparkleIn .75s cubic-bezier(.2,.8,.2,1) both}
-.modal[data-style="2"] .modal-box{animation:petalIn .85s cubic-bezier(.2,.8,.2,1) both}
-.modal[data-style="3"] .modal-box{animation:surpriseIn .8s cubic-bezier(.2,.8,.2,1) both}
-.effects{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:15}
-.fx{position:absolute;top:-35px;animation:fall 3.8s ease-in forwards}
-@keyframes halo{to{transform:rotate(360deg)}}
-@keyframes fadeDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
-@keyframes envelopeArrive{from{opacity:0;transform:translateY(45px) scale(.85)}to{opacity:1;transform:none}}
-@keyframes tapPulse{50%{opacity:.5;transform:translateY(4px)}}
-@keyframes envelopeLift{to{transform:translateY(-18px) scale(.9);opacity:0}}
-@keyframes sceneOut{to{opacity:0;transform:scale(1.06)}}
-@keyframes siteReveal{from{opacity:0;clip-path:inset(48% 0 48% 0)}to{opacity:1;clip-path:inset(0)}}
-@keyframes heroBloom{from{opacity:0;transform:scale(.8) translateY(25px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes flowerSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-8px)}}
-@keyframes slowSpin{to{transform:rotate(360deg)}}
-@keyframes cardRise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-@keyframes cardSlide{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:none}}
-@keyframes cardTurn{from{opacity:0;transform:rotateY(35deg) translateY(20px)}to{opacity:1;transform:none}}
-@keyframes cardPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
-@keyframes noteGlow{50%{box-shadow:0 0 35px #e7c2cb55}}
-@keyframes letterUnfold{from{opacity:0;transform:perspective(900px) rotateX(-55deg) translateY(35px)}to{opacity:1;transform:none}}
-@keyframes sparkleIn{from{opacity:0;transform:scale(.65) rotate(8deg);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes petalIn{from{opacity:0;transform:translateY(-45px) rotate(-12deg) scale(.8)}to{opacity:1;transform:none}}
-@keyframes surpriseIn{from{opacity:0;transform:scale(.5) rotate(-12deg)}70%{transform:scale(1.04) rotate(2deg)}to{opacity:1;transform:none}}
-@keyframes fall{to{transform:translateY(110vh) rotate(450deg);opacity:0}}
+.forever{margin:55px auto 0;text-align:center;padding:36px 22px;border-radius:28px;background:linear-gradient(135deg,#f8e9eb,#fff8f5);border:1px solid #f0dfe2;animation:glow 5s ease-in-out infinite}.forever h2{font-size:2rem;font-weight:400;color:var(--deep);margin:10px 0}.forever p{max-width:560px;margin:auto;line-height:1.9;color:#806a72}
+footer{text-align:center;padding:25px 16px 45px;color:#a78b93;font: .68rem 'DM Sans',sans-serif;letter-spacing:.08em}
+.modal{position:fixed;inset:0;background:#35242dcc;z-index:10;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(9px)}.modal.show{display:flex}
+.modal-box{--paper-accent:#bd647b;width:min(100%,590px);max-height:88svh;overflow:auto;background:#fffaf8;border-radius:8px;padding:38px 27px 30px;position:relative;text-align:center;box-shadow:0 25px 90px #1f101a55;border:1px solid #ead7d9}
+.close{position:absolute;right:14px;top:13px;border:0;background:#f3e5e7;color:var(--deep);width:38px;height:38px;border-radius:50%;font:1.2rem 'DM Sans';cursor:pointer}.modal-symbol{font-size:2.8rem;margin:8px 0}.modal-box h2{font-size:clamp(1.8rem,7vw,2.7rem);font-weight:400;color:var(--deep);margin:10px 0 15px}.modal-box p{font-size:1.04rem;line-height:2;color:#765b66;white-space:pre-line}.signature{font-size:.9rem!important;color:var(--rose)!important;margin-top:23px!important}
+.small-btn{border:0;border-radius:99px;background:var(--deep);color:white;padding:12px 22px;margin-top:12px;cursor:pointer}
+.modal[data-style="0"] .modal-box{animation:scrollUnroll .9s cubic-bezier(.2,.8,.2,1) both;border-radius:3px;background:linear-gradient(#fffdf9,#fff7f1)}
+.modal[data-style="1"] .modal-box{animation:curtainOpen .9s cubic-bezier(.2,.8,.2,1) both;background:linear-gradient(135deg,#fffaf1,#f8e6df)}
+.modal[data-style="2"] .modal-box{animation:bookFlip .95s cubic-bezier(.2,.8,.2,1) both;background:linear-gradient(90deg,#fffdf9 0 49.5%,#f4e9e8 50%,#fffdf9 50.5%)}
+.modal[data-style="3"] .modal-box{animation:flowerBloom .95s cubic-bezier(.2,.8,.2,1) both;background:radial-gradient(circle,#fff 0,#fff8f6 70%)}
+.fx-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:15}.fx{position:absolute;top:-35px;animation:driftDown 4s ease-in forwards}
+@keyframes orbit{to{transform:rotate(360deg)}}@keyframes fadeDrop{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}@keyframes arrive{from{opacity:0;transform:translateY(45px) scale(.85)}to{opacity:1;transform:none}}@keyframes pulse{50%{opacity:.55;transform:translateY(4px)}}
+@keyframes expandPaper{to{transform:translateY(-10px) scale(1.45);opacity:0}}@keyframes fadeAway{to{opacity:0;transform:translateY(-15px)}}@keyframes foldAway{to{opacity:0;transform:scale(.85)}}@keyframes openingBackground{to{background:#f8e9ed}}@keyframes mainReveal{from{opacity:0}to{opacity:1}}
+@keyframes paperUnfold{0%{opacity:0;transform:perspective(1100px) rotateX(-75deg) scale(.65);transform-origin:top center}65%{opacity:1;transform:perspective(1100px) rotateX(8deg) scale(1.02)}100%{transform:perspective(1100px) rotateX(0) rotate(-1deg) scale(1)}}
+@keyframes flowerFloat{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-9px)}}
+@keyframes rise{from{opacity:0;transform:translateY(38px)}to{opacity:1;transform:none}}@keyframes slide{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}@keyframes flipIn{from{opacity:0;transform:rotateY(35deg) translateY(20px)}to{opacity:1;transform:none}}@keyframes popIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}@keyframes glow{50%{box-shadow:0 0 35px #e7c2cb55}}
+@keyframes scrollUnroll{from{opacity:0;transform:scaleY(.08) translateY(50px);transform-origin:top;filter:blur(5px)}to{opacity:1;transform:scaleY(1);filter:blur(0)}}@keyframes curtainOpen{from{opacity:0;clip-path:inset(0 50%);transform:scale(.9)}to{opacity:1;clip-path:inset(0);transform:scale(1)}}@keyframes bookFlip{from{opacity:0;transform:perspective(900px) rotateY(-75deg);transform-origin:left center}to{opacity:1;transform:perspective(900px) rotateY(0)}}@keyframes flowerBloom{from{opacity:0;transform:scale(.15) rotate(-30deg);filter:blur(8px)}70%{transform:scale(1.06) rotate(5deg)}to{opacity:1;transform:scale(1);filter:blur(0)}}@keyframes driftDown{to{transform:translateY(110vh) rotate(400deg);opacity:0}}
 @media(min-width:650px){.grid{grid-template-columns:1fr 1fr}.card{padding:30px;min-height:240px}main{padding-top:90px}}
-@media(max-height:650px){.envelope-intro{top:5%}.envelope-wrap{margin-top:115px;transform:scale(.82)}}
+@media(max-height:650px){.intro{top:3%}.envelope-stage{margin-top:135px;transform:scale(.82)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<section id="envelopeScene" aria-label="Birthday envelope">
- <div class="envelope-intro"><div class="eyebrow">A special delivery</div><h1>For someone<br>very special</h1><p>A little surprise is waiting inside.</p></div>
- <div class="envelope-wrap" id="envelopeWrap">
-  <button class="envelope-button" id="openEnvelope" aria-label="Open your birthday envelope">
-   <span class="envelope-back"></span>
-   <span class="envelope-paper"><span>♡</span><strong>For Mom</strong></span>
-   <span class="envelope-side"></span><span class="envelope-side right"></span>
-   <span class="envelope-front"></span><span class="envelope-flap"></span><span class="seal">♡</span>
-  </button>
-  <div class="tap-label">Tap the envelope to open</div>
- </div>
+<section id="opening" aria-label="आईसाठी वाढदिवसाचे शुभेच्छापत्र">
+ <div class="intro"><div class="eyebrow">एक खास भेट, फक्त तुमच्यासाठी</div><h1>आईसाठी<br>मनापासून...</h1><p>या छोट्याशा भेटीत खूप सारं प्रेम दडलंय.</p></div>
+ <div class="envelope-stage"><button class="envelope" id="openEnvelope" aria-label="पाकीट उघडा">
+  <span class="env-back"></span><span class="env-letter"><span class="heart">♡</span><strong>प्रिय आई...</strong></span>
+  <span class="env-left"></span><span class="env-right"></span><span class="env-front"></span><span class="env-flap"></span><span class="seal">♡</span>
+ </button><div class="tap">पाकीट उघडण्यासाठी स्पर्श करा</div></div>
 </section>
-<div id="site" hidden>
- <section class="site-hero">
-  <div class="hero-content"><div class="eyebrow">A little celebration of you</div><span class="hero-flower">💐</span><h1>Happy Birthday,<br><em>Mom</em></h1><p>Today is all about celebrating the love, warmth and strength you bring into every day.</p></div>
+<div id="main" hidden>
+ <section class="letter-hero">
+  <article class="open-letter"><div class="letter-content"><span class="letter-flower">💐</span><div class="eyebrow">माझ्या जगातील सर्वात खास व्यक्तीसाठी</div><h2>वाढदिवसाच्या<br><em>हार्दिक शुभेच्छा, आई!</em></h2><div class="letter-rule"></div><p>तुझं प्रेम, तुझी माया आणि तुझा आधार हेच माझं सर्वात मोठं बळ आहे. आजचा दिवस तुझ्यासारखाच सुंदर आणि आनंदाने भरलेला असो.</p><p>तुझ्यावर खूप खूप प्रेम! ♡</p><span class="scroll-hint">खाली अजून काही खास संदेश आहेत ↓</span></div></article>
  </section>
  <main id="wishes">
-  <div class="intro"><div class="eyebrow">Four little notes, one big love</div><h2>Choose a birthday wish</h2><p>Each envelope holds a different way of saying how much you mean to me.</p></div>
+  <div class="intro-wishes"><div class="eyebrow">चार छोट्या चिठ्ठ्या · मनभरून प्रेम</div><h2>आईसाठी चार खास संदेश</h2><p>प्रत्येक संदेशात तुझ्यासाठी थोडंसं प्रेम, कृतज्ञता आणि मनापासूनच्या शुभेच्छा आहेत.</p></div>
   <div class="grid">
-   <button type="button" class="card c1" data-wish="0"><div class="card-top"><span class="card-icon">🌷</span><span class="card-num">01 / LOVE</span></div><h3>From the heart</h3><p>A warm, heartfelt message for the person who means the world.</p><span class="open">Unfold this letter ↗</span></button>
-   <button type="button" class="card c2" data-wish="1"><div class="card-top"><span class="card-icon">✨</span><span class="card-num">02 / GRATITUDE</span></div><h3>Thank you, Mom</h3><p>For the countless little things that make life feel special.</p><span class="open">Discover this wish ↗</span></button>
-   <button type="button" class="card c3" data-wish="2"><div class="card-top"><span class="card-icon">🌸</span><span class="card-num">03 / BLESSINGS</span></div><h3>Wishes for you</h3><p>A wish for a year filled with joy, peace and beautiful moments.</p><span class="open">Open your wishes ↗</span></button>
-   <button type="button" class="card c4" data-wish="3"><div class="card-top"><span class="card-icon">💌</span><span class="card-num">04 / A LITTLE SURPRISE</span></div><h3>Just between us</h3><p>A personal note, written with all my love.</p><span class="open">Reveal the surprise ↗</span></button>
+   <button class="card c1" type="button" data-wish="0"><div class="card-top"><span class="card-icon">🌷</span><span class="card-num">०१ · प्रेम</span></div><h3>मनापासून तुझ्यासाठी</h3><p>माझ्या आयुष्यातील सर्वात खास व्यक्तीसाठी एक प्रेमळ संदेश.</p><span class="open-label">संदेश उघडा ↗</span></button>
+   <button class="card c2" type="button" data-wish="1"><div class="card-top"><span class="card-icon">✨</span><span class="card-num">०२ · कृतज्ञता</span></div><h3>धन्यवाद, आई!</h3><p>तुझ्या प्रत्येक त्यागासाठी, काळजीसाठी आणि प्रेमासाठी.</p><span class="open-label">मनातलं वाचा ↗</span></button>
+   <button class="card c3" type="button" data-wish="2"><div class="card-top"><span class="card-icon">🌸</span><span class="card-num">०३ · शुभेच्छा</span></div><h3>तुझ्यासाठी सुंदर इच्छा</h3><p>तुझं प्रत्येक येणारं वर्ष आनंदाने आणि समाधानाने भरलेलं असो.</p><span class="open-label">शुभेच्छा पाहा ↗</span></button>
+   <button class="card c4" type="button" data-wish="3"><div class="card-top"><span class="card-icon">💌</span><span class="card-num">०४ · खास सरप्राइज</span></div><h3>फक्त आपल्यासाठी</h3><p>मनाच्या अगदी जवळची एक छोटीशी गोष्ट.</p><span class="open-label">सरप्राइज उघडा ↗</span></button>
   </div>
-  <section class="note"><div class="little">🕯️ 🌹 🕯️</div><h2>My forever wish</h2><p>May your days be as kind and beautiful as the love you give to everyone around you. You deserve happiness in every season of life.</p></section>
+  <section class="forever"><div style="font-size:2rem">🕯️ 🌹 🕯️</div><h2>माझी कायमची इच्छा</h2><p>तुझ्या आयुष्यात प्रत्येक दिवस आनंद, उत्तम आरोग्य, शांतता आणि हसरे क्षण घेऊन येवो. तू इतरांना जितकं प्रेम देतेस, त्याच्या कितीतरी पटीने प्रेम आणि आनंद तुला मिळो.</p></section>
  </main>
- <footer>MADE WITH LOVE, JUST FOR MOM · HAPPY BIRTHDAY ♡</footer>
+ <footer>आईसाठी प्रेमाने बनवलेलं · वाढदिवसाच्या खूप शुभेच्छा ♡</footer>
 </div>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
- <div class="modal-box"><button type="button" class="close" id="closeButton" aria-label="Close">×</button><div class="modal-symbol" id="modalSymbol">🌷</div><div class="eyebrow" id="modalKicker"></div><h2 id="modalTitle"></h2><p id="modalText"></p><p class="signature">With all my love,<br><strong>Your child ♡</strong></p><button type="button" class="small-btn" id="keepCloseButton">Keep this close</button></div>
-</div>
-<div class="effects" id="effects"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><button class="close" id="closeButton" type="button" aria-label="बंद करा">×</button><div class="modal-symbol" id="modalSymbol"></div><div class="eyebrow" id="modalKicker"></div><h2 id="modalTitle"></h2><p id="modalText"></p><p class="signature">तुझ्यावर खूप प्रेम करणारा,<br><strong>तुझं लेकरू ♡</strong></p><button class="small-btn" id="keepCloseButton" type="button">प्रेमाने जपून ठेव ♡</button></div></div>
+<div class="fx-layer" id="fxLayer"></div>
 <script>
 const wishes=[
- {icon:"🌷",kicker:"A message from my heart",title:"To my wonderful Mom",text:"Happy Birthday, Mom! You are one of the most important people in my life. Your love makes ordinary days feel special, and your presence makes every place feel like home. I hope you always remember how deeply you are loved. No words could ever fully express what you mean to me. Happy Birthday! ♡"},
- {icon:"✨",kicker:"A little thank you",title:"For everything you do",text:"Thank you for every bit of care, every encouraging word, every lesson and every moment you have been there for me. So many of the good things in my life begin with you. I may not say it every day, but I notice it, I appreciate it, and I am always grateful to have you as my mom."},
- {icon:"🌸",kicker:"Wishes for your new year",title:"A year as lovely as you",text:"I wish you a year filled with good health, peaceful mornings, happy surprises, laughter that lasts, and dreams that come true. May you find time for yourself, enjoy the little things, and feel surrounded by love every single day. You deserve all the beautiful things life has to offer."},
- {icon:"💌",kicker:"A little surprise, just for you",title:"My favourite person",text:"Mom, no matter how big I grow, I will always need your advice, your kindness and your familiar way of making things better. I am lucky to be your child. I hope I can make you proud and give you as many reasons to smile as you have given me. I love you, Mom. Happy Birthday! ♡"}
+ {icon:"🌷",kicker:"मनापासून एक संदेश",title:"माझ्या लाडक्या आईसाठी",text:"वाढदिवसाच्या खूप खूप शुभेच्छा, आई! तू माझ्या आयुष्यातील सर्वात महत्त्वाची व्यक्ती आहेस. तुझ्या प्रेमामुळे साधे दिवसही खास वाटतात आणि तुझ्यामुळे घराला घरपण मिळतं. माझ्यासाठी तू जे काही करतेस, त्याची किंमत शब्दांत सांगता येणार नाही. तुझ्या चेहऱ्यावरचं हसू असंच कायम राहो. माझं तुझ्यावर खूप खूप प्रेम आहे! ♡"},
+ {icon:"✨",kicker:"मनापासून धन्यवाद",title:"तुझ्या प्रत्येक गोष्टीसाठी",text:"आई, माझी काळजी घेतल्याबद्दल, प्रत्येक वेळी मला समजून घेतल्याबद्दल, योग्य मार्ग दाखवल्याबद्दल आणि माझ्यावर नेहमी विश्वास ठेवल्याबद्दल धन्यवाद. तुझ्या छोट्या छोट्या गोष्टींमधून मला खूप काही शिकायला मिळतं. कदाचित मी रोज बोलून दाखवत नसेन, पण तू माझ्यासाठी किती करतेस हे मला जाणवतं. तुझ्यासारखी आई मिळणं हे माझं खूप मोठं भाग्य आहे."},
+ {icon:"🌸",kicker:"तुझ्या नव्या वर्षासाठी शुभेच्छा",title:"तुझं आयुष्य फुलत राहो",text:"तुला उत्तम आरोग्य, मनःशांती, भरपूर आनंद, सुंदर आठवणी आणि तुझ्या प्रत्येक स्वप्नाला पूर्ण होण्याची संधी मिळो. तुझ्या प्रत्येक सकाळी नवीन उत्साह असो आणि प्रत्येक संध्याकाळ समाधान घेऊन येवो. तुझ्या आयुष्यात कधीही आनंदाची कमी पडू नये. तू नेहमी आनंदी आणि हसतमुख राहावी, हीच मनापासून इच्छा."},
+ {icon:"💌",kicker:"फक्त तुझ्यासाठी एक खास गोष्ट",title:"माझी आवडती व्यक्ती",text:"आई, मी कितीही मोठा झालो तरी तुझा सल्ला, तुझी माया आणि तुझा आधार माझ्यासाठी नेहमीच महत्त्वाचा राहील. माझ्या प्रत्येक यशामागे तुझ्या प्रोत्साहनाचा मोठा वाटा आहे. तुला अभिमान वाटेल असं काहीतरी करून दाखवायचं आहे. माझ्या आयुष्यात तू आहेस, यापेक्षा मोठी भेट कोणतीच नाही. वाढदिवसाच्या शुभेच्छा, आई! तुझ्यावर खूप प्रेम! ♡"}
 ];
-const modal=document.getElementById("modal");
-let previousFocus=null;
-let opened=false;
-document.getElementById("openEnvelope").addEventListener("click",()=>{
- if(opened)return;opened=true;
- const wrap=document.getElementById("envelopeWrap");
- wrap.classList.add("opening");
- document.getElementById("envelopeScene").classList.add("leaving");
- window.setTimeout(()=>{
-  document.getElementById("envelopeScene").hidden=true;
-  const site=document.getElementById("site");
-  site.hidden=false;
-  window.scrollTo(0,0);
- },1900);
-});
-function burst(kind){
- const area=document.getElementById("effects");
- const sets=[["🌷","♡","🌸"],["✦","✧","✨","⋆"],["🌸","🌼","✿","♡"],["💌","♡","✧","🎀"]];
- const symbols=sets[kind];
- for(let i=0;i<24;i++){
-  const el=document.createElement("span");el.className="fx";el.textContent=symbols[i%symbols.length];
-  el.style.left=(Math.random()*100)+"%";el.style.animationDelay=(Math.random()*.8)+"s";
-  el.style.fontSize=(15+Math.random()*18)+"px";el.style.animationDuration=(2.8+Math.random()*1.8)+"s";
-  area.appendChild(el);window.setTimeout(()=>el.remove(),5200);
- }
-}
-function openWish(index){
- const wish=wishes[index];if(!wish)return;
- previousFocus=document.activeElement;
- document.getElementById("modalSymbol").textContent=wish.icon;
- document.getElementById("modalKicker").textContent=wish.kicker;
- document.getElementById("modalTitle").textContent=wish.title;
- document.getElementById("modalText").textContent=wish.text;
- modal.dataset.style=String(index);modal.classList.add("show");
- document.body.style.overflow="hidden";
- document.getElementById("closeButton").focus();
- burst(index);
-}
-function closeWish(){
- modal.classList.remove("show");document.body.style.overflow="";
- if(previousFocus&&typeof previousFocus.focus==="function")previousFocus.focus();
-}
-document.querySelectorAll("[data-wish]").forEach(button=>button.addEventListener("click",()=>openWish(Number(button.dataset.wish))));
-document.getElementById("closeButton").addEventListener("click",closeWish);
-document.getElementById("keepCloseButton").addEventListener("click",closeWish);
-modal.addEventListener("click",event=>{if(event.target===modal)closeWish()});
-document.addEventListener("keydown",event=>{if(event.key==="Escape"&&modal.classList.contains("show"))closeWish()});
+const modal=document.getElementById("modal");let previousFocus=null,opened=false;
+document.getElementById("openEnvelope").addEventListener("click",()=>{if(opened)return;opened=true;document.getElementById("opening").classList.add("unfolding");window.setTimeout(()=>{document.getElementById("opening").hidden=true;document.getElementById("main").hidden=false;window.scrollTo(0,0)},2200)});
+function burst(index){const layer=document.getElementById("fxLayer");const sets=[["🌷","♡","✉"],["✦","✧","✨","⋆"],["🌸","🌼","✿","🍃"],["💖","♡","⭐","🎀"]];for(let i=0;i<26;i++){const e=document.createElement("span");e.className="fx";e.textContent=sets[index][i%sets[index].length];e.style.left=Math.random()*100+"%";e.style.animationDelay=Math.random()*.7+"s";e.style.fontSize=15+Math.random()*20+"px";e.style.animationDuration=3+Math.random()*2+"s";layer.appendChild(e);window.setTimeout(()=>e.remove(),5600)}}
+function openWish(i){const w=wishes[i];if(!w)return;previousFocus=document.activeElement;document.getElementById("modalSymbol").textContent=w.icon;document.getElementById("modalKicker").textContent=w.kicker;document.getElementById("modalTitle").textContent=w.title;document.getElementById("modalText").textContent=w.text;modal.dataset.style=String(i);modal.classList.add("show");document.body.style.overflow="hidden";document.getElementById("closeButton").focus();burst(i)}
+function closeWish(){modal.classList.remove("show");document.body.style.overflow="";if(previousFocus&&previousFocus.focus)previousFocus.focus()}
+document.querySelectorAll("[data-wish]").forEach(b=>b.addEventListener("click",()=>openWish(Number(b.dataset.wish))));document.getElementById("closeButton").addEventListener("click",closeWish);document.getElementById("keepCloseButton").addEventListener("click",closeWish);modal.addEventListener("click",e=>{if(e.target===modal)closeWish()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("show"))closeWish()});
 </script>
 </body>
 </html>
