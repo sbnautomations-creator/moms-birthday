@@ -2,159 +2,197 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8e7e9">
-<title>A Day Made for You · Happy Birthday Mom</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8e9ed">
+<title>For Mom, With Love ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
-:root{--rose:#bd647b;--deep:#713e50;--ink:#4c3540;--paper:#fffaf8;--pink:#f4d9de;--gold:#b88b58}
+:root{--rose:#bd647b;--deep:#713e50;--ink:#4c3540;--paper:#fffaf8;--gold:#b88b58}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
-button{font:inherit}button:focus-visible{outline:3px solid #bd647b;outline-offset:4px}
-.hero{min-height:100svh;position:relative;display:grid;place-items:center;text-align:center;padding:76px 22px 54px;overflow:hidden;background:radial-gradient(ellipse at 50% 34%,#fff 0,#f9e9eb 48%,#efd1d7 100%)}
-.hero:before,.hero:after{content:"";position:absolute;border:1px solid #fff9;border-radius:50%;width:80vw;height:80vw;max-width:680px;max-height:680px;animation:orbit 30s linear infinite}
-.hero:after{width:105vw;height:105vw;animation-direction:reverse;opacity:.5}
-.glow{position:absolute;width:260px;height:260px;border-radius:50%;background:#fff8;filter:blur(38px);top:15%;left:calc(50% - 130px);animation:breathe 5s ease-in-out infinite}
-.hero-inner{position:relative;z-index:2;max-width:650px;animation:rise 1.2s both}
-.eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);font-weight:700}
-h1,h2,.wish-title{font-family:'Playfair Display',serif;font-weight:500}
-h1{font-size:clamp(3.2rem,13vw,7.5rem);line-height:.98;margin:20px 0 18px;color:var(--deep)}
-h1 em{font-weight:500;color:var(--rose)}
-.hero p{font-size:1rem;line-height:1.8;max-width:430px;margin:0 auto;color:#785d67}
-.flower{font-size:clamp(5rem,22vw,9rem);display:block;margin:12px auto 20px;filter:drop-shadow(0 16px 18px #a75d6c22);animation:sway 5s ease-in-out infinite}
-.primary,.small-btn{border:0;border-radius:99px;background:var(--deep);color:white;padding:15px 24px;margin-top:27px;cursor:pointer;box-shadow:0 9px 25px #713e5030;transition:transform .25s,background .25s}
-.primary:hover,.small-btn:hover{transform:translateY(-3px);background:var(--rose)}
-.scroll-note{position:absolute;bottom:20px;z-index:2;font-size:.68rem;letter-spacing:.2em;color:#9d7782;text-transform:uppercase}
-main{max-width:960px;margin:auto;padding:72px 18px 90px}
-.intro{text-align:center;margin-bottom:38px}
-.intro h2{font-size:clamp(2.2rem,8vw,3.5rem);margin:10px 0;color:var(--deep)}
+button{font:inherit}button:focus-visible{outline:3px solid var(--rose);outline-offset:5px}
+[hidden]{display:none!important}
+#envelopeScene{min-height:100svh;display:grid;place-items:center;position:relative;overflow:hidden;padding:28px 18px;background:radial-gradient(ellipse at 50% 42%,#fff 0,#f8e8ec 55%,#eacbd3 100%)}
+#envelopeScene:before,#envelopeScene:after{content:"";position:absolute;width:min(85vw,620px);aspect-ratio:1;border:1px solid #fff9;border-radius:50%;animation:halo 22s linear infinite;pointer-events:none}
+#envelopeScene:after{width:min(110vw,790px);animation-direction:reverse;opacity:.55}
+.envelope-intro{position:absolute;top:10%;left:0;width:100%;text-align:center;z-index:2;padding:0 15px;animation:fadeDown 1s both}
+.eyebrow{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--rose);font-weight:700}
+.envelope-intro h1{font:500 clamp(2rem,8vw,3.1rem)/1.12 'Playfair Display',serif;color:var(--deep);margin:12px 0 8px}
+.envelope-intro p{color:#8c6d78;font-size:.9rem;margin:0}
+.envelope-wrap{width:min(82vw,390px);height:255px;position:relative;z-index:3;margin-top:95px;perspective:1100px;cursor:pointer;filter:drop-shadow(0 22px 24px #79465725);animation:envelopeArrive 1.2s .15s both}
+.envelope-button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer}
+.envelope-back{position:absolute;inset:0;background:#d9a9b5;border-radius:9px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.envelope-paper{position:absolute;left:9%;width:82%;height:88%;bottom:5%;background:#fffdf9;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--deep);box-shadow:0 3px 10px #693c4b18;z-index:2;transition:transform 1s cubic-bezier(.2,.75,.2,1);padding:15px}
+.envelope-paper span{font-size:2rem}.envelope-paper strong{font:500 1.45rem 'Playfair Display',serif;margin-top:7px}
+.envelope-front{position:absolute;inset:0;background:#e8bdc7;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:9px;z-index:4}
+.envelope-side{position:absolute;inset:0;background:#e2b3bf;clip-path:polygon(0 0,50% 58%,0 100%);z-index:3;border-radius:9px}
+.envelope-side.right{clip-path:polygon(100% 0,50% 58%,100% 100%);background:#d8a5b3}
+.envelope-flap{position:absolute;left:0;top:0;width:100%;height:60%;background:#f0cbd3;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;z-index:5;transition:transform .85s cubic-bezier(.2,.7,.2,1);backface-visibility:visible}
+.seal{position:absolute;z-index:6;left:50%;top:52%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#d98fa1,#a64f68);color:#fff8ed;font:1.65rem 'Playfair Display',serif;box-shadow:0 5px 12px #713e5040;transition:opacity .3s,transform .4s}
+.tap-label{position:absolute;top:calc(100% + 25px);width:100%;text-align:center;color:var(--deep);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;animation:tapPulse 2s infinite}
+.envelope-wrap.opening .envelope-flap{transform:rotateX(180deg);z-index:1}
+.envelope-wrap.opening .envelope-paper{transform:translateY(-145px) scale(1.04)}
+.envelope-wrap.opening .seal{opacity:0;transform:translate(-50%,-50%) scale(.2)}
+.envelope-wrap.opening{animation:envelopeLift 1.2s 1s forwards}
+#envelopeScene.leaving{animation:sceneOut .8s 1.25s forwards;pointer-events:none}
+#site{min-height:100svh;animation:siteReveal 1.2s both;background:radial-gradient(ellipse at 50% 0,#fff 0,#fffaf8 60%)}
+.site-hero{min-height:65svh;display:grid;place-items:center;text-align:center;padding:75px 22px 60px;position:relative;overflow:hidden;background:linear-gradient(150deg,#f9e9ec,#fffaf8 70%)}
+.site-hero:before{content:"";position:absolute;width:420px;height:420px;border:1px solid #e9cbd2;border-radius:50%;animation:slowSpin 35s linear infinite}
+.site-hero:after{content:"";position:absolute;width:310px;height:310px;border:1px dashed #dcb8c2;border-radius:50%;animation:slowSpin 25s linear infinite reverse}
+.hero-content{position:relative;z-index:1;max-width:680px;animation:heroBloom 1.3s .15s both}
+.hero-flower{font-size:clamp(4rem,17vw,7rem);display:block;animation:flowerSway 4.5s ease-in-out infinite;filter:drop-shadow(0 12px 15px #a75d6c20)}
+.site-hero h1{font:500 clamp(3.1rem,12vw,6.8rem)/.98 'Playfair Display',serif;color:var(--deep);margin:18px 0}
+.site-hero h1 em{color:var(--rose)}
+.site-hero p{max-width:440px;margin:0 auto;color:#80636e;line-height:1.8}
+main{max-width:980px;margin:auto;padding:70px 18px 85px}
+.intro{text-align:center;margin-bottom:34px}
+.intro h2{font:500 clamp(2.2rem,8vw,3.5rem) 'Playfair Display',serif;color:var(--deep);margin:12px 0}
 .intro p{color:#8a7079;line-height:1.7}
 .grid{display:grid;grid-template-columns:1fr;gap:17px}
-.card{position:relative;text-align:left;border:1px solid #eedde0;border-radius:25px;padding:25px 23px 23px;background:#fff;box-shadow:0 12px 35px #7846530c;overflow:hidden;cursor:pointer;transition:transform .35s,box-shadow .35s,border-color .35s;min-height:215px}
-.card:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:-70px;top:-80px;background:var(--wash,#f7e5e8);opacity:.8;transition:transform .5s}
-.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px #78465318;border-color:#d9aeb8}
-.card:hover:after{transform:scale(1.3)}
+.card{--wash:#f7e5e8;position:relative;text-align:left;border:1px solid #eedde0;border-radius:25px;padding:25px 23px;background:#fff;box-shadow:0 12px 35px #7846530c;overflow:hidden;cursor:pointer;min-height:220px;transition:box-shadow .35s,border-color .35s}
+.card:before{content:"";position:absolute;width:175px;height:175px;border-radius:50%;right:-80px;top:-90px;background:var(--wash);opacity:.85;transition:transform .6s}
+.card:hover{box-shadow:0 18px 40px #78465318;border-color:#d9aeb8}
+.card:hover:before{transform:scale(1.35)}
 .card-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
-.card-icon{font-size:1.7rem}
-.card-num{font-size:.68rem;letter-spacing:.18em;color:#ad8790}
+.card-icon{font-size:1.8rem}.card-num{font-size:.68rem;letter-spacing:.17em;color:#ad8790}
 .card h3{font:500 1.8rem 'Playfair Display',serif;color:var(--deep);margin:24px 0 8px;position:relative;z-index:1}
-.card p{color:#876f77;font-size:.88rem;line-height:1.6;margin:0;max-width:300px;position:relative;z-index:1}
-.open{display:inline-block;margin-top:19px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);font-weight:700;position:relative;z-index:1}
+.card p{color:#876f77;font-size:.88rem;line-height:1.65;margin:0;max-width:300px;position:relative;z-index:1}
+.open{display:inline-block;margin-top:19px;font-size:.73rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);font-weight:700;position:relative;z-index:1}
 .card:nth-child(2){--wash:#f5e9d9}.card:nth-child(3){--wash:#e9e8f3}.card:nth-child(4){--wash:#e7efe8}
-.note{margin:55px auto 0;text-align:center;padding:35px 22px;border-radius:28px;background:linear-gradient(135deg,#f8e9eb,#fff8f5);border:1px solid #f0dfe2}
-.note .little{font-size:2rem}
-.note h2{font-size:2.3rem;color:var(--deep);margin:10px 0}
-.note p{max-width:560px;margin:auto;line-height:1.85;color:#806a72}
+.card.c1{animation:cardRise .8s .1s both}.card.c2{animation:cardSlide .8s .25s both}.card.c3{animation:cardTurn .9s .4s both}.card.c4{animation:cardPop .8s .55s both}
+.card.c1:hover{transform:translateY(-7px) rotate(-1deg)}.card.c2:hover{transform:translateX(5px)}.card.c3:hover{transform:translateY(-7px) rotate(1deg)}.card.c4:hover{transform:scale(1.025)}
+.note{margin:55px auto 0;text-align:center;padding:35px 22px;border-radius:28px;background:linear-gradient(135deg,#f8e9eb,#fff8f5);border:1px solid #f0dfe2;animation:noteGlow 5s ease-in-out infinite}
+.note .little{font-size:2rem}.note h2{font:500 2.3rem 'Playfair Display',serif;color:var(--deep);margin:10px 0}.note p{max-width:560px;margin:auto;line-height:1.85;color:#806a72}
 footer{text-align:center;padding:25px 16px 45px;color:#a78b93;font-size:.75rem;letter-spacing:.08em}
-.modal{position:fixed;inset:0;background:#35242dcc;z-index:10;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(8px)}
-.modal.show{display:flex;animation:fade .3s}
-.modal-box{width:min(100%,560px);max-height:88svh;overflow:auto;background:#fffaf8;border-radius:27px;padding:32px 25px 27px;position:relative;text-align:center;animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+.modal{position:fixed;inset:0;background:#35242dcc;z-index:10;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(9px)}
+.modal.show{display:flex}
+.modal-box{width:min(100%,560px);max-height:88svh;overflow:auto;background:#fffaf8;border-radius:27px;padding:32px 25px 27px;position:relative;text-align:center;box-shadow:0 25px 90px #1f101a55}
 .close{position:absolute;right:15px;top:13px;border:0;background:#f3e5e7;color:var(--deep);width:38px;height:38px;border-radius:50%;font-size:1.2rem;cursor:pointer}
-.modal-symbol{font-size:2.8rem;margin:10px 0}
-.modal-box h2{font-size:clamp(2rem,8vw,3rem);color:var(--deep);margin:10px 0 15px}
+.modal-symbol{font-size:2.8rem;margin:10px 0}.modal-box h2{font:500 clamp(2rem,8vw,3rem) 'Playfair Display',serif;color:var(--deep);margin:10px 0 15px}
 .modal-box p{font:1.03rem/1.9 'Playfair Display',serif;color:#765b66;white-space:pre-line}
 .signature{font-size:.83rem!important;font-family:'DM Sans',sans-serif!important;color:var(--rose)!important;margin-top:25px!important}
-.hearts{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden}
-.heart{position:absolute;bottom:-30px;animation:floatUp 4.5s linear forwards;opacity:.8}
-@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@keyframes orbit{to{transform:rotate(360deg)}}
-@keyframes breathe{50%{transform:scale(1.18);opacity:.55}}
-@keyframes sway{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-8px)}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
-@keyframes floatUp{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
-@media(min-width:650px){.grid{grid-template-columns:1fr 1fr}.card{padding:30px;min-height:240px}main{padding-top:95px}}
+.small-btn{border:0;border-radius:99px;background:var(--deep);color:white;padding:13px 22px;margin-top:15px;cursor:pointer}
+.modal[data-style="0"] .modal-box{animation:letterUnfold .8s cubic-bezier(.2,.8,.2,1) both}
+.modal[data-style="1"] .modal-box{animation:sparkleIn .75s cubic-bezier(.2,.8,.2,1) both}
+.modal[data-style="2"] .modal-box{animation:petalIn .85s cubic-bezier(.2,.8,.2,1) both}
+.modal[data-style="3"] .modal-box{animation:surpriseIn .8s cubic-bezier(.2,.8,.2,1) both}
+.effects{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:15}
+.fx{position:absolute;top:-35px;animation:fall 3.8s ease-in forwards}
+@keyframes halo{to{transform:rotate(360deg)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+@keyframes envelopeArrive{from{opacity:0;transform:translateY(45px) scale(.85)}to{opacity:1;transform:none}}
+@keyframes tapPulse{50%{opacity:.5;transform:translateY(4px)}}
+@keyframes envelopeLift{to{transform:translateY(-18px) scale(.9);opacity:0}}
+@keyframes sceneOut{to{opacity:0;transform:scale(1.06)}}
+@keyframes siteReveal{from{opacity:0;clip-path:inset(48% 0 48% 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes heroBloom{from{opacity:0;transform:scale(.8) translateY(25px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes flowerSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-8px)}}
+@keyframes slowSpin{to{transform:rotate(360deg)}}
+@keyframes cardRise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes cardSlide{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:none}}
+@keyframes cardTurn{from{opacity:0;transform:rotateY(35deg) translateY(20px)}to{opacity:1;transform:none}}
+@keyframes cardPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes noteGlow{50%{box-shadow:0 0 35px #e7c2cb55}}
+@keyframes letterUnfold{from{opacity:0;transform:perspective(900px) rotateX(-55deg) translateY(35px)}to{opacity:1;transform:none}}
+@keyframes sparkleIn{from{opacity:0;transform:scale(.65) rotate(8deg);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes petalIn{from{opacity:0;transform:translateY(-45px) rotate(-12deg) scale(.8)}to{opacity:1;transform:none}}
+@keyframes surpriseIn{from{opacity:0;transform:scale(.5) rotate(-12deg)}70%{transform:scale(1.04) rotate(2deg)}to{opacity:1;transform:none}}
+@keyframes fall{to{transform:translateY(110vh) rotate(450deg);opacity:0}}
+@media(min-width:650px){.grid{grid-template-columns:1fr 1fr}.card{padding:30px;min-height:240px}main{padding-top:90px}}
+@media(max-height:650px){.envelope-intro{top:5%}.envelope-wrap{margin-top:115px;transform:scale(.82)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<section class="hero" id="top">
- <div class="glow"></div>
- <div class="hero-inner">
-  <div class="eyebrow">A little celebration of you</div>
-  <span class="flower" aria-hidden="true">💐</span>
-  <h1>Happy Birthday,<br><em>Mom</em></h1>
-  <p>Today is all about celebrating the love, warmth and strength you bring into every day.</p>
-  <button type="button" class="primary" id="startButton">Open your birthday wishes <span aria-hidden="true">♡</span></button>
+<section id="envelopeScene" aria-label="Birthday envelope">
+ <div class="envelope-intro"><div class="eyebrow">A special delivery</div><h1>For someone<br>very special</h1><p>A little surprise is waiting inside.</p></div>
+ <div class="envelope-wrap" id="envelopeWrap">
+  <button class="envelope-button" id="openEnvelope" aria-label="Open your birthday envelope">
+   <span class="envelope-back"></span>
+   <span class="envelope-paper"><span>♡</span><strong>For Mom</strong></span>
+   <span class="envelope-side"></span><span class="envelope-side right"></span>
+   <span class="envelope-front"></span><span class="envelope-flap"></span><span class="seal">♡</span>
+  </button>
+  <div class="tap-label">Tap the envelope to open</div>
  </div>
- <div class="scroll-note">Made with love · Scroll to explore</div>
 </section>
-<main id="wishes">
- <div class="intro"><div class="eyebrow">Four little notes, one big love</div><h2>Choose a birthday wish</h2><p>Each card holds a different way of saying how much you mean to me.</p></div>
- <div class="grid">
-  <button type="button" class="card" data-wish="0"><div class="card-top"><span class="card-icon">🌷</span><span class="card-num">01 / LOVE</span></div><h3>From the heart</h3><p>A warm, heartfelt message for the person who means the world.</p><span class="open">Read this wish ↗</span></button>
-  <button type="button" class="card" data-wish="1"><div class="card-top"><span class="card-icon">✨</span><span class="card-num">02 / GRATITUDE</span></div><h3>Thank you, Mom</h3><p>For the countless little things that make life feel special.</p><span class="open">Read this wish ↗</span></button>
-  <button type="button" class="card" data-wish="2"><div class="card-top"><span class="card-icon">🌸</span><span class="card-num">03 / BLESSINGS</span></div><h3>Wishes for you</h3><p>A wish for a year filled with joy, peace and beautiful moments.</p><span class="open">Read this wish ↗</span></button>
-  <button type="button" class="card" data-wish="3"><div class="card-top"><span class="card-icon">💌</span><span class="card-num">04 / A LITTLE SURPRISE</span></div><h3>Just between us</h3><p>A personal note, written with all my love.</p><span class="open">Open your surprise ↗</span></button>
- </div>
- <section class="note"><div class="little">🕯️ 🌹 🕯️</div><h2>My forever wish</h2><p>May your days be as kind and beautiful as the love you give to everyone around you. You deserve happiness in every season of life.</p></section>
-</main>
-<footer>MADE WITH LOVE, JUST FOR MOM · HAPPY BIRTHDAY ♡</footer>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
- <div class="modal-box"><button type="button" class="close" id="closeButton" aria-label="Close">×</button><div class="modal-symbol" id="modalSymbol">🌷</div><div class="eyebrow" id="modalKicker">A birthday note</div><h2 id="modalTitle"></h2><p id="modalText"></p><p class="signature">With all my love,<br><strong>Your child ♡</strong></p><button type="button" class="small-btn" id="keepCloseButton">Keep this close</button></div>
+<div id="site" hidden>
+ <section class="site-hero">
+  <div class="hero-content"><div class="eyebrow">A little celebration of you</div><span class="hero-flower">💐</span><h1>Happy Birthday,<br><em>Mom</em></h1><p>Today is all about celebrating the love, warmth and strength you bring into every day.</p></div>
+ </section>
+ <main id="wishes">
+  <div class="intro"><div class="eyebrow">Four little notes, one big love</div><h2>Choose a birthday wish</h2><p>Each envelope holds a different way of saying how much you mean to me.</p></div>
+  <div class="grid">
+   <button type="button" class="card c1" data-wish="0"><div class="card-top"><span class="card-icon">🌷</span><span class="card-num">01 / LOVE</span></div><h3>From the heart</h3><p>A warm, heartfelt message for the person who means the world.</p><span class="open">Unfold this letter ↗</span></button>
+   <button type="button" class="card c2" data-wish="1"><div class="card-top"><span class="card-icon">✨</span><span class="card-num">02 / GRATITUDE</span></div><h3>Thank you, Mom</h3><p>For the countless little things that make life feel special.</p><span class="open">Discover this wish ↗</span></button>
+   <button type="button" class="card c3" data-wish="2"><div class="card-top"><span class="card-icon">🌸</span><span class="card-num">03 / BLESSINGS</span></div><h3>Wishes for you</h3><p>A wish for a year filled with joy, peace and beautiful moments.</p><span class="open">Open your wishes ↗</span></button>
+   <button type="button" class="card c4" data-wish="3"><div class="card-top"><span class="card-icon">💌</span><span class="card-num">04 / A LITTLE SURPRISE</span></div><h3>Just between us</h3><p>A personal note, written with all my love.</p><span class="open">Reveal the surprise ↗</span></button>
+  </div>
+  <section class="note"><div class="little">🕯️ 🌹 🕯️</div><h2>My forever wish</h2><p>May your days be as kind and beautiful as the love you give to everyone around you. You deserve happiness in every season of life.</p></section>
+ </main>
+ <footer>MADE WITH LOVE, JUST FOR MOM · HAPPY BIRTHDAY ♡</footer>
 </div>
-<div class="hearts" id="hearts"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-box"><button type="button" class="close" id="closeButton" aria-label="Close">×</button><div class="modal-symbol" id="modalSymbol">🌷</div><div class="eyebrow" id="modalKicker"></div><h2 id="modalTitle"></h2><p id="modalText"></p><p class="signature">With all my love,<br><strong>Your child ♡</strong></p><button type="button" class="small-btn" id="keepCloseButton">Keep this close</button></div>
+</div>
+<div class="effects" id="effects"></div>
 <script>
-const wishes = [
+const wishes=[
  {icon:"🌷",kicker:"A message from my heart",title:"To my wonderful Mom",text:"Happy Birthday, Mom! You are one of the most important people in my life. Your love makes ordinary days feel special, and your presence makes every place feel like home. I hope you always remember how deeply you are loved. No words could ever fully express what you mean to me. Happy Birthday! ♡"},
  {icon:"✨",kicker:"A little thank you",title:"For everything you do",text:"Thank you for every bit of care, every encouraging word, every lesson and every moment you have been there for me. So many of the good things in my life begin with you. I may not say it every day, but I notice it, I appreciate it, and I am always grateful to have you as my mom."},
  {icon:"🌸",kicker:"Wishes for your new year",title:"A year as lovely as you",text:"I wish you a year filled with good health, peaceful mornings, happy surprises, laughter that lasts, and dreams that come true. May you find time for yourself, enjoy the little things, and feel surrounded by love every single day. You deserve all the beautiful things life has to offer."},
  {icon:"💌",kicker:"A little surprise, just for you",title:"My favourite person",text:"Mom, no matter how big I grow, I will always need your advice, your kindness and your familiar way of making things better. I am lucky to be your child. I hope I can make you proud and give you as many reasons to smile as you have given me. I love you, Mom. Happy Birthday! ♡"}
 ];
-
-const modal = document.getElementById("modal");
-let previousFocus = null;
-
-function openWish(index) {
-  const wish = wishes[index];
-  if (!wish) return;
-  previousFocus = document.activeElement;
-  document.getElementById("modalSymbol").textContent = wish.icon;
-  document.getElementById("modalKicker").textContent = wish.kicker;
-  document.getElementById("modalTitle").textContent = wish.title;
-  document.getElementById("modalText").textContent = wish.text;
-  modal.classList.add("show");
-  document.body.style.overflow = "hidden";
-  document.getElementById("closeButton").focus();
-  if (index === 3) celebrate();
+const modal=document.getElementById("modal");
+let previousFocus=null;
+let opened=false;
+document.getElementById("openEnvelope").addEventListener("click",()=>{
+ if(opened)return;opened=true;
+ const wrap=document.getElementById("envelopeWrap");
+ wrap.classList.add("opening");
+ document.getElementById("envelopeScene").classList.add("leaving");
+ window.setTimeout(()=>{
+  document.getElementById("envelopeScene").hidden=true;
+  const site=document.getElementById("site");
+  site.hidden=false;
+  window.scrollTo(0,0);
+ },1900);
+});
+function burst(kind){
+ const area=document.getElementById("effects");
+ const sets=[["🌷","♡","🌸"],["✦","✧","✨","⋆"],["🌸","🌼","✿","♡"],["💌","♡","✧","🎀"]];
+ const symbols=sets[kind];
+ for(let i=0;i<24;i++){
+  const el=document.createElement("span");el.className="fx";el.textContent=symbols[i%symbols.length];
+  el.style.left=(Math.random()*100)+"%";el.style.animationDelay=(Math.random()*.8)+"s";
+  el.style.fontSize=(15+Math.random()*18)+"px";el.style.animationDuration=(2.8+Math.random()*1.8)+"s";
+  area.appendChild(el);window.setTimeout(()=>el.remove(),5200);
+ }
 }
-
-function closeWish() {
-  modal.classList.remove("show");
-  document.body.style.overflow = "";
-  if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
+function openWish(index){
+ const wish=wishes[index];if(!wish)return;
+ previousFocus=document.activeElement;
+ document.getElementById("modalSymbol").textContent=wish.icon;
+ document.getElementById("modalKicker").textContent=wish.kicker;
+ document.getElementById("modalTitle").textContent=wish.title;
+ document.getElementById("modalText").textContent=wish.text;
+ modal.dataset.style=String(index);modal.classList.add("show");
+ document.body.style.overflow="hidden";
+ document.getElementById("closeButton").focus();
+ burst(index);
 }
-
-function celebrate() {
-  const holder = document.getElementById("hearts");
-  const symbols = ["♡", "🌸", "✨", "♥"];
-  for (let i = 0; i < 22; i++) {
-    const item = document.createElement("span");
-    item.className = "heart";
-    item.textContent = symbols[i % symbols.length];
-    item.style.left = Math.random() * 100 + "%";
-    item.style.animationDelay = Math.random() * 1.4 + "s";
-    item.style.fontSize = (14 + Math.random() * 18) + "px";
-    holder.appendChild(item);
-    window.setTimeout(() => item.remove(), 6000);
-  }
+function closeWish(){
+ modal.classList.remove("show");document.body.style.overflow="";
+ if(previousFocus&&typeof previousFocus.focus==="function")previousFocus.focus();
 }
-
-document.getElementById("startButton").addEventListener("click", () => {
-  document.getElementById("wishes").scrollIntoView({ behavior: "smooth", block: "start" });
-});
-document.querySelectorAll("[data-wish]").forEach((button) => {
-  button.addEventListener("click", () => openWish(Number(button.dataset.wish)));
-});
-document.getElementById("closeButton").addEventListener("click", closeWish);
-document.getElementById("keepCloseButton").addEventListener("click", closeWish);
-modal.addEventListener("click", (event) => {
-  if (event.target === modal) closeWish();
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && modal.classList.contains("show")) closeWish();
-});
+document.querySelectorAll("[data-wish]").forEach(button=>button.addEventListener("click",()=>openWish(Number(button.dataset.wish))));
+document.getElementById("closeButton").addEventListener("click",closeWish);
+document.getElementById("keepCloseButton").addEventListener("click",closeWish);
+modal.addEventListener("click",event=>{if(event.target===modal)closeWish()});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&modal.classList.contains("show"))closeWish()});
 </script>
 </body>
 </html>
